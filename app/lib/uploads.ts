@@ -5,7 +5,7 @@ import path from "path";
 
 // Stored OUTSIDE public/ so files are only reachable through the admin-authenticated file route.
 export const UPLOAD_ROOT = path.resolve(process.env.UPLOAD_DIR || path.join(process.cwd(), "private-uploads"));
-export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
 export class UploadError extends Error {
   constructor(message: string, public field?: string) {
@@ -32,7 +32,7 @@ export async function saveUpload(
   const field = kind === "evisa" ? "eVisa" : kind === "additional" ? "additionalVisa" : kind;
   const mb = (file.size / 1024 / 1024).toFixed(1);
   if (file.size === 0) throw new UploadError(`"${file.name}" is empty. Please choose a different file.`, field);
-  if (file.size > MAX_UPLOAD_BYTES) throw new UploadError(`"${file.name}" is ${mb} MB — the maximum is 5 MB. Please compress or resize it.`, field);
+  if (file.size > MAX_UPLOAD_BYTES) throw new UploadError(`"${file.name}" is ${mb} MB — the maximum is 10 MB. Please compress or resize it.`, field);
   const buf = Buffer.from(await file.arrayBuffer());
   const ext = detectExtension(buf);
   if (!ext) throw new UploadError(`"${file.name}" is not a supported file type. Please upload a JPG, PNG, WebP or PDF.`, field);

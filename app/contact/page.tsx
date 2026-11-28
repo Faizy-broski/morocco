@@ -1,10 +1,11 @@
 import Image from "next/image";
 import ScrollAnimations from "../components/ScrollAnimations";
-import ApplicationForm from "../components/ApplicationForm";
+import ContactForm from "../components/ContactForm";
 import MobileMenu from "../components/MobileMenu";
 
 
 const CONTACT_CARDS = [
+  { label: "WhatsApp", value: "Chat with us", href: "https://wa.me/442036339033", icon: "M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z" },
   { label: "Email Us", value: "services@moroccovisaservice.com", href: "mailto:services@moroccovisaservice.com", icon: "M3 6h18v12H3zM3 7l9 6 9-6" },
   { label: "Call Us", value: "020 3633 9033", href: "tel:02036339033", icon: "M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z" },
   { label: "Address", value: "London, United Kingdom", href: undefined, icon: "M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" },
@@ -38,7 +39,7 @@ export default function ContactPage() {
               </nav>
               <div className="flex items-center gap-2">
                 <a href="/contact" className="text-[#E5B3B3] font-bold text-[13px] px-2">Contact Us</a>
-                <a href="/contact" className="bg-white text-brand-red px-5 py-2.5 rounded-full font-bold text-[13px] hover:bg-gray-50 transition inline-flex items-center gap-2">
+                <a href="/apply" className="bg-white text-brand-red px-5 py-2.5 rounded-full font-bold text-[13px] hover:bg-gray-50 transition inline-flex items-center gap-2">
                   Apply for Visa <span className="text-lg leading-none">&rarr;</span>
                 </a>
               </div>
@@ -47,77 +48,70 @@ export default function ContactPage() {
           </header>
 
           <div className="mt-14 md:mt-20 max-w-3xl">
-            <p data-anim="fade-up" className="text-[#E5B3B3] font-bold text-[11px] tracking-[0.3em] uppercase mb-5">Apply &amp; Get in Touch</p>
+            <p data-anim="fade-up" className="text-[#E5B3B3] font-bold text-[11px] tracking-[0.3em] uppercase mb-5">Contact Us</p>
             <h1 data-anim="heading-clip-wipe" className="font-playfair text-[48px] md:text-[72px] leading-[1] tracking-tight drop-shadow-lg">
               Let&apos;s <span className="italic">Talk</span> Morocco.
             </h1>
             <p data-anim="fade-up" className="mt-5 text-white/80 text-[15px] md:text-[17px] leading-relaxed max-w-xl">
-              Complete your whole application below, step by step: eligibility, travel conditions, personal details, documents and secure payment.
+              Questions about your Morocco visa? Send us a message, call us or chat on WhatsApp.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Full-width application form, overlapping the banner */}
-      <section className="relative z-20 w-full px-4 md:px-8 -mt-28 md:-mt-36">
-        <div className="mx-auto max-w-6xl" data-anim="fade-up">
-          <div className="bg-white rounded-[2rem] md:rounded-[3rem] shadow-[0_30px_80px_rgb(0,0,0,0.15)] border border-gray-100 p-4 sm:p-8 md:p-12">
-            <ApplicationForm
-              embedded
-              source="contact"
-              initialEnquiry={{ email: "", processing: "standard", travellers: 1 }}
-            />
+      {/* Details + message form, overlapping the banner */}
+      <section className="relative z-20 w-full px-4 md:px-8 -mt-28 md:-mt-36 pb-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-[2fr_3fr]" data-anim="fade-up">
+          <div className="rounded-[2rem] border border-gray-100 bg-white p-6 sm:p-8 shadow-[0_30px_80px_rgb(0,0,0,0.12)]">
+            <h2 className="font-playfair text-3xl text-gray-900">Get in touch</h2>
+            <p className="mt-2 text-sm text-gray-500">We aim to respond to all enquiries within 24 hours during regular business days.</p>
+            <ul className="mt-6 divide-y divide-gray-100">
+              {CONTACT_CARDS.map((c) => {
+                const inner = (
+                  <>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-red/10 text-brand-red">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={c.icon} /></svg>
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[11px] font-bold uppercase tracking-widest text-gray-500">{c.label}</span>
+                      <span className="block break-words text-[15px] font-semibold text-gray-900">{c.value}</span>
+                    </span>
+                  </>
+                );
+                return (
+                  <li key={c.label}>
+                    {c.href ? (
+                      <a href={c.href} {...(c.href.startsWith("https") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex items-center gap-4 py-4 transition hover:opacity-70">
+                        {inner}
+                      </a>
+                    ) : (
+                      <div className="flex items-center gap-4 py-4">{inner}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div className="rounded-[2rem] border border-gray-100 bg-white p-6 sm:p-8 shadow-[0_30px_80px_rgb(0,0,0,0.12)]">
+            <h2 className="font-playfair text-3xl text-gray-900">Send us a message</h2>
+            <p className="mt-2 text-sm text-gray-500">Your information is strictly confidential. We never share your details with third parties.</p>
+            <ContactForm />
+          </div>
+        </div>
+
+        <div className="mx-auto mt-6 flex max-w-6xl flex-col items-start justify-between gap-5 rounded-[2rem] border border-[#F2E8D5] bg-[#FFFAEF] p-6 sm:p-8 md:flex-row md:items-center">
+          <div>
+            <h2 className="font-playfair text-2xl text-gray-900">Ready to apply?</h2>
+            <p className="mt-1 text-sm text-gray-500">Start your application online, or check the progress of one you already submitted.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href="/apply" className="rounded-full bg-brand-red px-7 py-3 text-sm font-bold text-white transition hover:bg-[#8A2728]">Apply for Visa &rarr;</a>
+            <a href="/track" className="rounded-full border border-gray-200 bg-white px-7 py-3 text-sm font-bold text-gray-700 transition hover:bg-gray-50">Track application</a>
           </div>
         </div>
       </section>
 
-      {/* Contact details, below the form */}
-      <section className="w-full px-4 md:px-8 pt-20 pb-24">
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center mb-10">
-            <p className="text-brand-red font-bold text-[11px] tracking-[0.3em] uppercase mb-3">Prefer to talk first?</p>
-            <h2 data-anim="heading-blur-in" className="font-playfair text-[#1a1a1a] text-[34px] md:text-[46px] leading-tight">
-              We&apos;re here <span className="italic text-brand-red">whenever you need us</span>
-            </h2>
-          </div>
-
-          <div data-anim-group="info-cards" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {CONTACT_CARDS.map((c) => {
-              const inner = (
-                <>
-                  <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-brand-red/10 text-brand-red">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={c.icon} /></svg>
-                  </span>
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-1.5">{c.label}</span>
-                  <span className="block font-playfair text-xl text-gray-900 break-words">{c.value}</span>
-                </>
-              );
-              const cls = "block h-full bg-white p-8 rounded-[2rem] border border-gray-100 shadow-[0_10px_40px_rgb(0,0,0,0.04)] hover:-translate-y-2 transition-transform duration-300";
-              return c.href ? (
-                <a key={c.label} data-anim="card" href={c.href} className={cls}>{inner}</a>
-              ) : (
-                <div key={c.label} data-anim="card" className={cls}>{inner}</div>
-              );
-            })}
-          </div>
-
-          <div data-anim-group="info-cards" className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-            <div data-anim="card" className="bg-[#FFFAEF] p-8 rounded-[2rem] border border-[#F2E8D5]">
-              <h3 className="font-playfair text-2xl text-gray-900 mb-3">Response Time</h3>
-              <p className="text-gray-500 text-[14px] font-medium leading-relaxed">
-                We aim to respond to all enquiries within 24 hours during regular business days.
-              </p>
-            </div>
-            <div data-anim="card" className="bg-[#FFFAEF] p-8 rounded-[2rem] border border-[#F2E8D5]">
-              <h3 className="font-playfair text-2xl text-gray-900 mb-3">Secure &amp; Private</h3>
-              <p className="text-gray-500 text-[14px] font-medium leading-relaxed">
-                Your information is strictly confidential. We never share your details with third parties.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      
       {/* Footer */}
       <footer data-anim-section="footer" className="relative w-full overflow-hidden text-white mt-0 z-30 rounded-t-[4rem] md:rounded-t-[6rem]">
         <div className="absolute inset-0 z-0">
@@ -185,7 +179,7 @@ export default function ContactPage() {
             </div>
           </div>
           <div data-anim="fade-only" className="border-t border-white/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/50 text-[13px]">Designed & Developed with ❤️ by TSN &copy; 2026 Morocco Visa Service. All rights reserved.</p>
+            <p className="text-white/50 text-[13px]">Designed & Developed with ❤️ by <a href="https://thesocialnexus.co.uk/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">TSN</a> &copy; 2026 Morocco Visa Service. All rights reserved.</p>
           </div>
         </div>
       </footer>

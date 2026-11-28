@@ -275,6 +275,17 @@ export default async function AdminPage({
                     <a href={`mailto:${enquiry.email}`} className="block text-sm text-gray-500 hover:text-brand-red truncate">
                       {enquiry.email}
                     </a>
+                    {(() => {
+                      const draft = (enquiry.draft as Record<string, Record<string, string>> | null)?.["1"];
+                      const phone =
+                        enquiry.travellerDetails.find((t) => t.position === 1)?.phone ||
+                        (draft?.phone ? `${draft._dial ?? "+44"} ${draft.phone}` : "");
+                      return phone ? (
+                        <a href={`tel:${phone.replace(/\s+/g, "")}`} className="block text-sm text-gray-500 hover:text-brand-red">
+                          {phone}
+                        </a>
+                      ) : null;
+                    })()}
                     <p className="mt-1 font-mono text-xs font-bold tracking-wider text-brand-red">{enquiry.trackingCode}</p>
                     {tab === "abandoned" && (
                       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
@@ -322,7 +333,7 @@ export default async function AdminPage({
                     </p>
                     <p className="text-gray-400">
                       {new Intl.DateTimeFormat("en-GB", { timeStyle: "short" }).format(enquiry.createdAt)} ·{" "}
-                      <span className="capitalize">{enquiry.source}</span>
+                      <span>{enquiry.source === "contact" ? "Apply page" : "Homepage"}</span>
                     </p>
                     {enquiry.travellerDetails.length > 0 || enquiry.draft ? (
                       <a

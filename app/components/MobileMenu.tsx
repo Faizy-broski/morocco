@@ -98,7 +98,7 @@ export default function MobileMenu({ active }: { active: string }) {
             Contact Us
           </a>
           <a
-            href="/contact"
+            href="/apply"
             onClick={() => setOpen(false)}
             className="px-4 py-4 rounded-2xl font-bold text-[15px] text-center bg-brand-red text-white hover:bg-[#8A2728] transition flex items-center justify-center gap-2"
           >

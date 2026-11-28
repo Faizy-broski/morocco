@@ -14,7 +14,8 @@ import {
   TRAVEL_CONDITIONS,
   VISA_ENTRIES,
 } from "@/app/lib/applicationFields";
-import { PROCESSING_OPTIONS, amountPenceFor, type ProcessingValue } from "@/app/lib/constants";
+import ProcessingOptions from "./ProcessingOptions";
+import { type ProcessingValue } from "@/app/lib/constants";
 import type { SavedTraveller } from "@/app/lib/applicationSaved";
 
 export type EnquiryValues = {
@@ -39,16 +40,47 @@ type Draft = { values: Record<string, string>; conditions: boolean[]; files: Fil
 const GREEN = "#006233";
 const RED = "#C1272D";
 const MUTED = "#C9B5B5";
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 10 * 1024 * 1024;
 const RESUME_KEY = "mv_application_token";
-const MAX_TOTAL_BYTES = 14 * 1024 * 1024; // stays below the 15 MB server limit
+const REPORT_KEY = "mv_pending_report";
+
+/** Send a stored failure report; it stays stored until the server confirms receipt. */
+async function flushReport() {
+  try {
+    const raw = localStorage.getItem(REPORT_KEY);
+    if (!raw) return;
+    const { token, reason } = JSON.parse(raw) as { token: string; reason: string };
+    const res = await fetch(`/api/applications/${token}/event`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reason }),
+      keepalive: true,
+    });
+    if (res.ok && localStorage.getItem(REPORT_KEY) === raw) localStorage.removeItem(REPORT_KEY);
+  } catch {
+    // still offline: the next "online" event, retry or visit will try again
+  }
+}
+
+/** Retry a request that failed at network level (mobile signal drops). Safe for idempotent PUTs. */
+async function fetchWithRetry(url: string, init: RequestInit, delays = [1500, 4000]) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fetch(url, init);
+    } catch (error) {
+      if (attempt >= delays.length) throw error;
+      await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
+    }
+  }
+}
+const MAX_TOTAL_BYTES = 40 * 1024 * 1024; // four 10 MB files; nginx allows 45 MB
 
 /** Returns a plain-English problem with a chosen file, or "" if it is fine. */
 function fileProblem(f: File | undefined, imagesOnly = false): string {
   if (!f) return "";
   const mb = (f.size / 1024 / 1024).toFixed(1);
   if (f.size === 0) return `"${f.name}" is empty. Please choose a different file.`;
-  if (f.size > MAX_BYTES) return `"${f.name}" is ${mb} MB — the maximum is 5 MB. Please compress or resize it.`;
+  if (f.size > MAX_BYTES) return `"${f.name}" is ${mb} MB — the maximum is 10 MB. Please compress or resize it.`;
   const okType = /^(image\/(jpeg|png|webp)|application\/pdf)$/.test(f.type);
   if (!okType) {
     const ext = f.name.includes(".") ? f.name.split(".").pop()!.toUpperCase() : "this type of";
@@ -124,17 +156,17 @@ function Stepper({ step }: { step: number }) {
           <li key={s.label} className="relative flex flex-col items-center text-center" aria-current={current ? "step" : undefined}>
             {i > 0 && (
               <span
-                className="absolute top-[22px] right-1/2 h-[2px] w-full"
+                className="absolute top-[18px] sm:top-[22px] right-1/2 h-[2px] w-full"
                 style={{ background: n <= cur ? GREEN : RED, opacity: n <= cur ? 1 : 0.85 }}
                 aria-hidden
               />
             )}
-            <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full text-white" style={{ background: color }}>
+            <span className="relative z-10 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full text-white [&>svg]:h-[18px] [&>svg]:w-[18px] sm:[&>svg]:h-[22px] sm:[&>svg]:w-[22px]" style={{ background: color }}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d={s.icon} />
               </svg>
             </span>
-            <span className="mt-1.5 text-[11px] sm:text-sm font-medium leading-tight" style={{ color: done || current ? color : "#7A6464" }}>
+            <span className="mt-1.5 px-0.5 text-[10px] sm:text-sm font-medium leading-tight" style={{ color: done || current ? color : "#7A6464" }}>
               {s.label}
             </span>
           </li>
@@ -166,7 +198,7 @@ function Field({
           error ? "border-red-300" : "border-gray-100"
         }`}
       >
-        <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-gray-800">
+        <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide sm:tracking-widest text-gray-800">
           <span>
             {label} {required ? <span className="text-brand-red">*</span> : <span className="font-medium normal-case tracking-normal text-gray-400">(optional)</span>}
           </span>
@@ -270,7 +302,6 @@ export default function ApplicationForm({
   const N = enq.travellers;
   const draft = drafts[idx] ?? newDraft(idx, enq);
   const v = draft.values;
-  const total = amountPenceFor(enq.processing, N) / 100;
   const hasOther = v.hasOtherVisa === "yes";
   const isTourist = v.purposeOfTrip === "Tourist";
 
@@ -314,13 +345,22 @@ export default function ApplicationForm({
   /** Tell the server about a problem only the browser can see, so it shows up as a lead. */
   const reportEvent = (reason: string) => {
     if (!tokenRef.current) return;
-    fetch(`/api/applications/${tokenRef.current}/event`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ reason }),
-      keepalive: true,
-    }).catch(() => {});
+    try {
+      localStorage.setItem(REPORT_KEY, JSON.stringify({ token: tokenRef.current, reason }));
+    } catch {
+      // storage unavailable: fall through to the single attempt below
+    }
+    void flushReport();
+    [5000, 20000, 60000].forEach((delay) => setTimeout(() => void flushReport(), delay));
   };
+
+  // A report that couldn't be sent goes out when the connection returns or on the next visit.
+  useEffect(() => {
+    const retry = () => void flushReport();
+    retry();
+    window.addEventListener("online", retry);
+    return () => window.removeEventListener("online", retry);
+  }, []);
 
   /* ---------- validation (client side; the server re-validates everything) ---------- */
   const validate = (s: number): Record<string, string> => {
@@ -374,7 +414,7 @@ export default function ApplicationForm({
       if (bad(draft.files.eVisa)) e.eVisa = bad(draft.files.eVisa);
       const total = Object.values(draft.files).reduce((n, f) => n + (f?.size ?? 0), 0);
       if (total > MAX_TOTAL_BYTES && !Object.keys(e).length) {
-        e.passport = `Your files add up to ${(total / 1024 / 1024).toFixed(1)} MB — the combined limit is 14 MB. Please compress some of them.`;
+        e.passport = `Your files add up to ${(total / 1024 / 1024).toFixed(1)} MB — the combined limit is 40 MB. Please compress some of them.`;
       }
     }
     return e;
@@ -519,7 +559,7 @@ export default function ApplicationForm({
 
       let res: Response;
       try {
-        res = await fetch(`/api/applications/${tokenRef.current}/travellers/${idx}`, { method: "PUT", body: fd });
+        res = await fetchWithRetry(`/api/applications/${tokenRef.current}/travellers/${idx}`, { method: "PUT", body: fd });
       } catch {
         reportEvent("Connection lost while saving traveller");
         throw new Error("Connection problem — please check your internet and try again. Your files weren't lost.");
@@ -535,7 +575,7 @@ export default function ApplicationForm({
         setBanner(
           data.error ??
             (res.status === 413
-              ? "Your files are too large to upload together. Please compress them (max 5 MB each) and try again."
+              ? "Our server rejected the upload as too large. Please use smaller files, or contact us and we will help."
               : `We couldn't save this (error ${res.status}). Please try again in a moment.`)
         );
         setBusy(false);
@@ -677,7 +717,7 @@ export default function ApplicationForm({
               </span>
             )}
             <span className="text-sm font-semibold text-gray-900">{f || has ? "Replace file" : "Click to choose a file"}</span>
-            <span className="text-xs text-gray-500">or drag and drop · {ext} · max 5 MB</span>
+            <span className="text-xs text-gray-500">or drag and drop · {ext} · max 10 MB</span>
             <input
               type="file"
               className="sr-only"
@@ -709,8 +749,8 @@ export default function ApplicationForm({
   );
 
   return (
-    <div ref={rootRef} className={`text-gray-900 [&_button]:font-[inherit] ${embedded ? "scroll-mt-24" : "min-h-screen bg-[#E8E8E8] px-3 py-8 sm:px-6"}`}>
-      <div className={embedded ? "" : "mx-auto max-w-5xl bg-white p-4 sm:p-8 shadow-sm"}>
+    <div ref={rootRef} className={`text-gray-900 [&_button]:font-[inherit] ${embedded ? "scroll-mt-24" : "min-h-screen bg-[#E8E8E8] px-2 py-4 sm:px-6 sm:py-8"}`}>
+      <div className={embedded ? "" : "mx-auto max-w-5xl bg-white p-3 sm:p-8 shadow-sm"}>
         {N > 1 && (
           <p className="mb-3 text-center text-sm font-bold" style={{ color: GREEN }}>
             Traveller {idx} of {N}
@@ -718,7 +758,7 @@ export default function ApplicationForm({
         )}
         <Stepper step={step} />
 
-        <div className="rounded-[2rem] bg-white px-4 py-6 sm:px-8 sm:py-7 border border-gray-100">
+        <div className="bg-white sm:rounded-[2rem] sm:border sm:border-gray-100 sm:px-8 sm:py-7">
           {/* STEP 2 — Eligibility */}
           {step === 2 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-3">
@@ -879,37 +919,7 @@ export default function ApplicationForm({
                 {hasOther && fileCard("additionalVisa", "Additional visa", true, "A copy of the other valid visa you declared.", "PDF, JPG, PNG")}
                 {fileCard("eVisa", "UK e-Visa (Upload e-visa)", false, "Your UK e-visa / immigration status document, if you have one.", "PDF, JPG, PNG")}
               </div>
-              <div className="mt-6 grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
-                <div className="flex flex-col justify-center rounded-2xl border border-brand-red/60 bg-[#FFF8F8] px-4 py-2.5 ring-1 ring-brand-red/10">
-                  <label htmlFor="processing-speed" className="mb-1 text-[11px] font-bold uppercase tracking-widest text-brand-red">
-                    Processing speed <span aria-hidden>*</span>
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="processing-speed"
-                      value={enq.processing}
-                      onChange={(e) => setEnq({ ...enq, processing: e.target.value as ProcessingValue })}
-                      className="w-full cursor-pointer appearance-none bg-transparent pr-6 font-[inherit] text-[15px] font-semibold text-gray-900 outline-none"
-                    >
-                      {PROCESSING_OPTIONS.map((o) => (
-                        <option key={o.value} value={o.value}>
-                          {o.name} – {o.time} – £{o.price} per applicant
-                        </option>
-                      ))}
-                    </select>
-                    {chevron}
-                  </div>
-                </div>
-                <div className="flex items-center justify-between gap-4 rounded-2xl bg-[#5E1A1A] px-6 py-4 text-white shadow-lg">
-                  <div>
-                    <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">Total to pay</span>
-                    <span className="mt-1 block text-xs text-white/70">
-                      {N} {N === 1 ? "traveller" : "travellers"} × £{amountPenceFor(enq.processing, 1) / 100}
-                    </span>
-                  </div>
-                  <span className="font-playfair text-5xl leading-none">£{total}</span>
-                </div>
-              </div>
+              <ProcessingOptions value={enq.processing} onChange={(processing) => setEnq({ ...enq, processing })} travellers={N} />
               <p className="mt-5 text-sm text-gray-600">
                 Travelling with others? Choose <strong>Add another traveller</strong> — each person needs their own details and documents, and the total updates
                 automatically. Otherwise continue to secure payment.

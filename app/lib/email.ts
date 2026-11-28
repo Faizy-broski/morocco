@@ -131,6 +131,30 @@ function logFailures(results: PromiseSettledResult<unknown>[]) {
 
 /* ---------------- emails ---------------- */
 
+/** Admin: a message from the contact page. Throws so the visitor is told if it could not be sent. */
+export async function sendContactMessage(m: { name: string; email: string; phone?: string; message: string }) {
+  const transporter = getTransporter();
+  if (!transporter) throw new Error("SMTP is not configured");
+  await transporter.sendMail({
+    from: FROM,
+    to: ADMIN_TO(),
+    replyTo: m.email,
+    subject: `Website message from ${m.name.replace(/[\r\n]+/g, " ")}`,
+    html: layout({
+      admin: true,
+      preheader: "New message from the contact page.",
+      heading: "New contact message",
+      body: `
+        ${rows([
+          ["Name", esc(m.name)],
+          ["Email", esc(m.email)],
+          ["Phone", esc(m.phone || "—")],
+        ])}
+        <p style="margin:22px 0 0;white-space:pre-wrap">${esc(m.message)}</p>`,
+    }),
+  });
+}
+
 /** Customer, right after the application is started: a private link to resume it. */
 export async function sendApplicationLink(enquiry: Enquiry) {
   const transporter = getTransporter();
@@ -308,11 +332,22 @@ export async function sendPaymentConfirmation(enquiry: Enquiry, travellers: Trav
 
 const progressText = (e: Enquiry, travellers: Traveller[]) => `${travellers.length} of ${e.travellers} traveller${e.travellers === 1 ? "" : "s"} saved`;
 
-/** Admin: a technical problem stopped an application (immediate alert). */
+/** Name and phone for a lead: saved traveller first, otherwise what autosave captured. */
+function leadContact(enquiry: Enquiry, travellers: Traveller[]) {
+  const saved = travellers[0];
+  const draft = (enquiry.draft as Record<string, Record<string, string>> | null)?.["1"] ?? {};
+  const name = saved
+    ? `${saved.firstName} ${saved.familyName}`
+    : `${draft.firstName ?? ""} ${draft.familyName ?? ""}`.trim();
+  const phone = saved?.phone || (draft.phone ? `${draft._dial ?? "+44"} ${draft.phone}` : "");
+  return { name, phone };
+}
+
+/** Admin: a technical problem stopped an application (immediate alert). Resolves false if not sent. */
 export async function sendFailureAlert(enquiry: Enquiry, travellers: Traveller[], error: string) {
   const transporter = getTransporter();
-  if (!transporter) return;
-  const lead = travellers[0];
+  if (!transporter) return false;
+  const lead = leadContact(enquiry, travellers);
   const results = await Promise.allSettled([
     transporter.sendMail({
       from: FROM,
@@ -329,8 +364,8 @@ export async function sendFailureAlert(enquiry: Enquiry, travellers: Traveller[]
           ${rows([
             ["Problem", esc(error)],
             ["Contact email", esc(enquiry.email)],
-            ["Phone", esc(lead?.phone ?? "—")],
-            ["Name", esc(lead ? `${lead.firstName} ${lead.familyName}` : "Not entered yet")],
+            ["Phone", esc(lead.phone || "—")],
+            ["Name", esc(lead.name || "Not entered yet")],
             ["Progress", esc(progressText(enquiry, travellers))],
             ["Amount", gbp(enquiry.amountPence)],
             ["Tracking code", esc(enquiry.trackingCode)],
@@ -340,18 +375,20 @@ export async function sendFailureAlert(enquiry: Enquiry, travellers: Traveller[]
     }),
   ]);
   logFailures(results);
+  return results.every((r) => r.status === "fulfilled");
 }
 
-/** Admin: hourly digest of applications that never reached payment. */
+/** Admin: digest of applications that never reached payment. Resolves false if not sent. */
 export async function sendAbandonedDigest(items: { enquiry: Enquiry; travellers: Traveller[] }[]) {
   const transporter = getTransporter();
-  if (!transporter || !items.length) return;
+  if (!transporter) return false;
+  if (!items.length) return true;
   const list = items
     .map(({ enquiry: e, travellers }) => {
-      const lead = travellers[0];
+      const lead = leadContact(e, travellers);
       return `<tr><td style="padding:12px 0;border-top:1px solid #ece9e3">
-        <strong>${esc(lead ? `${lead.firstName} ${lead.familyName}` : "Name not entered")}</strong> · ${gbp(e.amountPence)}<br>
-        <span style="font-size:13px;color:${MUTED}">${esc(e.email)}${lead?.phone ? ` · ${esc(lead.phone)}` : ""}</span><br>
+        <strong>${esc(lead.name || "Name not entered")}</strong> · ${gbp(e.amountPence)}<br>
+        <span style="font-size:13px;color:${MUTED}">${esc(e.email)}${lead.phone ? ` · ${esc(lead.phone)}` : ""}</span><br>
         <span style="font-size:13px;color:${MUTED}">${esc(progressText(e, travellers))}${e.lastError ? ` · ${esc(e.lastError)}` : ""}</span><br>
         <a href="${SITE_URL}/admin/enquiries/${e.id}" style="font-size:13px;color:${BRAND}">Open →</a>
       </td></tr>`;
@@ -373,6 +410,7 @@ export async function sendAbandonedDigest(items: { enquiry: Enquiry; travellers:
     }),
   ]);
   logFailures(results);
+  return results.every((r) => r.status === "fulfilled");
 }
 
 /** Customer: a reminder with their private link to finish and pay. Sent only when an admin presses the button. */

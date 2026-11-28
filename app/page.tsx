@@ -42,7 +42,7 @@ export default function Home() {
             <a href="/contact" className="text-gray-900 font-bold text-[14.5px] px-2 hover:text-brand-red transition">
               Contact Us
             </a>
-            <a href="/contact" className="bg-white text-brand-red px-5 py-2.5 rounded-full font-bold text-[13px] hover:bg-gray-50 transition shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100 flex items-center gap-2 inline-flex">
+            <a href="/apply" className="bg-white text-brand-red px-5 py-2.5 rounded-full font-bold text-[13px] hover:bg-gray-50 transition shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100 flex items-center gap-2 inline-flex">
               Apply for Visa <span className="text-lg leading-none">&rarr;</span></a>
           </div>
         </div>
@@ -71,12 +71,12 @@ export default function Home() {
 
         {/* Buttons */}
         <div data-anim="hero-cta" className="mt-10 flex flex-col sm:flex-row items-center gap-4">
-          <button className="bg-brand-red text-white px-8 py-4 rounded-full font-medium hover:bg-[#8A2728] transition flex items-center gap-2 shadow-lg text-[15px]">
+          <a href="#apply" className="bg-brand-red text-white px-8 py-4 rounded-full font-medium hover:bg-[#8A2728] transition flex items-center gap-2 shadow-lg text-[15px]">
             Start Your Application <span className="text-xl leading-none">&rarr;</span>
-          </button>
-          <button className="bg-white text-brand-red px-8 py-4 rounded-full font-medium hover:bg-gray-50 transition shadow-lg text-[15px]">
-            Check Visa Requirements
-          </button>
+          </a>
+          <a href="tel:+442036339033" className="bg-white text-brand-red px-8 py-4 rounded-full font-medium hover:bg-gray-50 transition shadow-lg text-[15px]">
+            Talk to Us
+          </a>
         </div>
       </main>
 
@@ -86,7 +86,7 @@ export default function Home() {
       </div>
 
       {/* Widget / Booking Enquiry */}
-      <div className="relative z-30 w-full max-w-[1100px] mx-auto px-4 mt-28 mb-16">
+      <div id="apply" className="relative z-30 w-full max-w-[1100px] mx-auto px-2 sm:px-4 mt-28 mb-16 scroll-mt-6">
         <BookingEnquiryForm />
       </div>
 
@@ -681,7 +681,7 @@ export default function Home() {
                 data-anim="rotate-in"
                 className="absolute left-[56.2%] top-[14%] w-[21.5%] max-w-[310px] min-w-[80px] z-20 hover:scale-105 transition-transform duration-500 cursor-pointer"
               >
-                <a href="/contact" className="block w-full h-auto" title="Your Gate Is Open - Apply for Visa">
+                <a href="/apply" className="block w-full h-auto" title="Your Gate Is Open - Apply for Visa">
                   <Image
                     src="/images/gate.svg"
                     alt="Your Gate is Open"
@@ -949,7 +949,7 @@ export default function Home() {
 
           {/* Bottom Bar */}
           <div data-anim="fade-only" className="border-t border-white/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/50 text-[13px]">Designed & Developed with ❤️ by TSN 
+            <p className="text-white/50 text-[13px]">Designed & Developed with ❤️ by <a href="https://thesocialnexus.co.uk/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">TSN</a> 
               &copy; 2026 Morocco Visa Service. All rights reserved.
             </p>
             <div className="flex items-center gap-4">

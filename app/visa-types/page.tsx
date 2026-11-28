@@ -64,7 +64,7 @@ export default function VisaTypesPage() {
               <a href="/contact" className="text-gray-900 font-bold text-[14.5px] px-2 hover:text-brand-red transition">
                 Contact Us
               </a>
-              <a href="/contact" className="bg-white text-brand-red px-5 py-2.5 rounded-full font-bold text-[13px] hover:bg-gray-50 transition shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100 flex items-center gap-2 inline-flex">
+              <a href="/apply" className="bg-white text-brand-red px-5 py-2.5 rounded-full font-bold text-[13px] hover:bg-gray-50 transition shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100 flex items-center gap-2 inline-flex">
                 Apply for Visa <span className="text-lg leading-none">&rarr;</span></a>
             </div>
           </div>
@@ -97,7 +97,7 @@ export default function VisaTypesPage() {
                   </p>
                   
                   <div data-anim="fade-up">
-                    <a href="/contact" className={`group relative px-8 py-4 rounded-full font-bold text-[13px] tracking-widest uppercase overflow-hidden transition-all ${visa.textColor === 'text-white' ? 'bg-white text-gray-900 hover:bg-gray-100' : 'bg-brand-red text-white hover:bg-[#8A2728]'}`}>
+                    <a href="/apply" className={`group relative px-8 py-4 rounded-full font-bold text-[13px] tracking-widest uppercase overflow-hidden transition-all ${visa.textColor === 'text-white' ? 'bg-white text-gray-900 hover:bg-gray-100' : 'bg-brand-red text-white hover:bg-[#8A2728]'}`}>
                       <span className="relative z-10 flex items-center gap-3">
                         Apply Now <span className="text-xl leading-none transform group-hover:translate-x-1 transition-transform">&rarr;</span></span></a>
                   </div>
@@ -181,7 +181,7 @@ export default function VisaTypesPage() {
           </div>
           
           <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/40 text-[12px]">Designed & Developed with ❤️ by TSN 
+            <p className="text-white/40 text-[12px]">Designed & Developed with ❤️ by <a href="https://thesocialnexus.co.uk/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">TSN</a> 
               &copy; {new Date().getFullYear()} Morocco Visa Service. All rights reserved.
             </p>
             <div className="flex items-center gap-6">

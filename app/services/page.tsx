@@ -39,7 +39,7 @@ export default function ServicesPage() {
             <a href="/contact" className="text-gray-900 font-bold text-[14.5px] px-2 hover:text-brand-red transition">
               Contact Us
             </a>
-            <a href="/contact" className="bg-white text-brand-red px-5 py-2.5 rounded-full font-bold text-[13px] hover:bg-gray-50 transition shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100 flex items-center gap-2 inline-flex">
+            <a href="/apply" className="bg-white text-brand-red px-5 py-2.5 rounded-full font-bold text-[13px] hover:bg-gray-50 transition shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100 flex items-center gap-2 inline-flex">
               Apply for Visa <span className="text-lg leading-none">&rarr;</span></a>
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function ServicesPage() {
                     Designed for explorers and holidaymakers. We handle the intricacies of your application so you can focus on planning your itinerary through the souks and the Sahara.
                   </p>
                 </div>
-                <a href="/contact" className="self-start group flex items-center gap-3">
+                <a href="/apply" className="self-start group flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center group-hover:bg-brand-red group-hover:border-brand-red group-hover:text-white transition-all duration-300">
                     <span className="text-lg leading-none">&rarr;</span>
                   </div>
@@ -116,7 +116,7 @@ export default function ServicesPage() {
                     Time is money. Our fast-track business service ensures your corporate travel documentation is processed with priority, accuracy, and absolute confidentiality.
                   </p>
                 </div>
-                <a href="/contact" className="self-start group flex items-center gap-3">
+                <a href="/apply" className="self-start group flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center text-white group-hover:bg-[#E76C53] group-hover:border-[#E76C53] transition-all duration-300">
                     <span className="text-lg leading-none">&rarr;</span>
                   </div>
@@ -139,7 +139,7 @@ export default function ServicesPage() {
                     Reuniting with friends and family shouldn't be stressful. We provide careful, empathetic support to help you compile the right invitations and supporting documents.
                   </p>
                 </div>
-                <a href="/contact" className="self-start group flex items-center gap-3">
+                <a href="/apply" className="self-start group flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white group-hover:bg-white group-hover:border-white group-hover:text-[#5E1A1A] transition-all duration-300">
                     <span className="text-lg leading-none">&rarr;</span>
                   </div>
@@ -161,7 +161,7 @@ export default function ServicesPage() {
                     Passing through the Kingdom? Ensure a seamless layover experience with our rapid transit visa service, letting you step out and explore instantly.
                   </p>
                 </div>
-                <a href="/contact" className="self-start group flex items-center gap-3">
+                <a href="/apply" className="self-start group flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white group-hover:bg-white group-hover:border-white group-hover:text-[#0B4A5D] transition-all duration-300">
                     <span className="text-lg leading-none">&rarr;</span>
                   </div>
@@ -272,7 +272,7 @@ export default function ServicesPage() {
             </div>
           </div>
           <div data-anim="fade-only" className="border-t border-white/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/50 text-[13px]">Designed & Developed with ❤️ by TSN &copy; 2026 Morocco Visa Service. All rights reserved.</p>
+            <p className="text-white/50 text-[13px]">Designed & Developed with ❤️ by <a href="https://thesocialnexus.co.uk/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">TSN</a> &copy; 2026 Morocco Visa Service. All rights reserved.</p>
           </div>
         </div>
       </footer>

@@ -30,7 +30,11 @@ export async function recordFailure(where: { token?: string; id?: string }, reas
         ...(shouldAlert ? { failureAlertAt: now } : {}),
       },
     });
-    if (shouldAlert) await sendFailureAlert(updated, enquiry.travellerDetails, text);
+    if (shouldAlert) {
+      const sent = await sendFailureAlert(updated, enquiry.travellerDetails, text).catch(() => false);
+      // failureAlertAt means "admin has been told". Clear it so the sweep sends this one later.
+      if (!sent) await prisma.enquiry.update({ where: { id: enquiry.id }, data: { failureAlertAt: null } });
+    }
   } catch (err) {
     console.error("recordFailure failed", err);
   }
