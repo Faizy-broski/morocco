@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     await sendContactMessage(parsed.data);
   } catch (err) {
     console.error("Contact message failed", err);
-    return NextResponse.json({ error: "We couldn't send your message. Please call or WhatsApp us on 020 3633 9033." }, { status: 502 });
+    return NextResponse.json({ error: "We couldn't send your message. Please call or WhatsApp us on +44 20 3633 9033." }, { status: 502 });
   }
   return NextResponse.json({ success: true });
 }

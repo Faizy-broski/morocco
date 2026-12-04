@@ -7,7 +7,7 @@ import { SITE_URL } from "@/app/lib/site";
 const BUSINESS_EMAIL = process.env.SMTP_USER || "services@moroccovisaservice.com";
 const FROM = `Morocco Visa Service <${BUSINESS_EMAIL}>`;
 const ADMIN_TO = () => process.env.ADMIN_NOTIFICATION_EMAIL || BUSINESS_EMAIL;
-const PHONE = "020 3633 9033";
+const PHONE = "+44 20 3633 9033";
 
 const BRAND = "#A33132";
 const BRAND_DARK = "#5E1A1A";
