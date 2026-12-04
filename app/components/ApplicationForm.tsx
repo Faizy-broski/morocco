@@ -15,6 +15,7 @@ import {
   VISA_ENTRIES,
 } from "@/app/lib/applicationFields";
 import ProcessingOptions from "./ProcessingOptions";
+import SearchSelect from "./SearchSelect";
 import { type ProcessingValue } from "@/app/lib/constants";
 import type { SavedTraveller } from "@/app/lib/applicationSaved";
 
@@ -640,6 +641,9 @@ export default function ApplicationForm({
       className={inputCls}
     />
   );
+  const searchSelect = (name: string, options: readonly string[]) => (
+    <SearchSelect id={`${name}-${idx}`} name={name} value={v[name] ?? ""} options={options} onChange={(val) => setVal(name, val)} inputClassName={inputCls} chevron={chevron} />
+  );
   const select = (name: string, options: readonly string[], opts: { disabled?: boolean } = {}) => (
     <div className="relative">
       <select
@@ -763,10 +767,10 @@ export default function ApplicationForm({
           {step === 2 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-3">
               <Field label="Nationality/Country Citizenship" error={err("nationality")} help="The country that issued your passport">
-                {select("nationality", COUNTRIES)}
+                {searchSelect("nationality", COUNTRIES)}
               </Field>
               <Field label="Country of Usual Residence" error={err("countryOfResidence")} help="Where you currently live">
-                {select("countryOfResidence", COUNTRIES)}
+                {searchSelect("countryOfResidence", COUNTRIES)}
               </Field>
               <Field label="Date of Birth" error={err("dateOfBirth")} help="As shown in your passport">
                 {text("dateOfBirth", { type: "date", max: todayStr() })}
@@ -857,9 +861,9 @@ export default function ApplicationForm({
                 <Field label="Email" error={err("email")} help={idx === 1 ? "Your application link and payment receipt are sent to this address" : undefined}>
                   {text("email", { type: "email" })}
                 </Field>
-                <Field label="Occupation/Job" error={err("occupation")}>{select("occupation", OCCUPATIONS)}</Field>
+                <Field label="Occupation/Job" error={err("occupation")}>{searchSelect("occupation", OCCUPATIONS)}</Field>
                 <Field label="Passport Number" error={err("passportNumber")}>{text("passportNumber", { placeholder: "e.g. AB1234567" })}</Field>
-                <Field label="Issued by" error={err("issuedBy")} help="The country that issued the passport">{select("issuedBy", COUNTRIES)}</Field>
+                <Field label="Issued by" error={err("issuedBy")} help="The country that issued the passport">{searchSelect("issuedBy", COUNTRIES)}</Field>
                 <Field label="Date of Issue" error={err("dateOfIssue")}>{text("dateOfIssue", { type: "date", max: todayStr() })}</Field>
                 <Field label="Expiry Date" error={err("expiryDate")}>{text("expiryDate", { type: "date", min: todayStr() })}</Field>
               </div>
