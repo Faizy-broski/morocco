@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "442036339033";
+const WHATSAPP_NUMBER = "447568487777";
 const MESSAGE = "Hello, I'd like to enquire about a Morocco visa.";
 
 export default function WhatsAppButton() {
