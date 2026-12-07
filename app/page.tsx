@@ -30,7 +30,7 @@ export default function Home() {
           preload="metadata"
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-[#F9F9F7]/60" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-[#F9F9F7]/70" aria-hidden="true" />
       </div>
 
       {/* Header */}
@@ -72,13 +72,13 @@ export default function Home() {
         {/* Heading */}
         <h1
           data-anim="hero-heading"
-          className="font-playfair text-[#1a1a1a] max-w-[1000px] text-center text-[36px] min-[400px]:text-[42px] sm:text-[56px] md:text-[68px] lg:text-[85.42px] leading-[1.1] lg:leading-[78.39px] font-medium"
+          className="font-playfair text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] max-w-[1000px] text-center text-[36px] min-[400px]:text-[42px] sm:text-[56px] md:text-[68px] lg:text-[85.42px] leading-[1.1] lg:leading-[78.39px] font-medium"
         >
-          Your Journey to <span className="italic text-brand-red font-medium">Morocco</span> Starts Here
+          Your Journey to <span className="italic text-[#FFD7A8] font-medium">Morocco</span> Starts Here
         </h1>
 
         {/* Subtitle */}
-        <p data-anim="hero-sub" className="mt-8 text-gray-800 max-w-[320px] sm:max-w-2xl text-center text-[15px] sm:text-[17px] leading-relaxed font-medium">
+        <p data-anim="hero-sub" className="mt-8 text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.6)] max-w-[320px] sm:max-w-2xl text-center text-[15px] sm:text-[17px] leading-relaxed font-medium">
           Professional Morocco visa assistance for UK travellers — simple guidance, accurate documents and dedicated support from application to approval.
         </p>
 
