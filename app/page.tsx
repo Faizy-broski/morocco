@@ -18,6 +18,19 @@ export default function Home() {
           className="object-cover object-top opacity-90"
           priority
         />
+        {/* Looping video over the image; the image shows while it loads or if motion is reduced */}
+        <video
+          className="absolute inset-0 h-full w-full object-cover object-center motion-reduce:hidden"
+          src="/video/morrocco-bg.mp4"
+          poster="/images/hero.webp"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-[#F9F9F7]/60" aria-hidden="true" />
       </div>
 
       {/* Header */}
