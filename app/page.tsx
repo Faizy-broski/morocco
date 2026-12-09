@@ -6,6 +6,9 @@ import PricingSection from "./components/PricingSection";
 import BookingEnquiryForm from "./components/BookingEnquiryForm";
 import MobileMenu from "./components/MobileMenu";
 
+// Turn on once real, unique client reviews have been added below.
+const SHOW_TESTIMONIALS = false;
+
 export default function Home() {
   return (
     <div className="relative min-h-screen flex flex-col bg-[#F9F9F7]">
@@ -13,7 +16,7 @@ export default function Home() {
       <div data-anim="hero-bg" className="absolute top-0 left-0 right-0 h-[850px] z-0 overflow-hidden">
         <Image
           src="/images/hero.webp"
-          alt="Hero Background"
+          alt=""
           fill
           className="object-cover object-top opacity-90"
           priority
@@ -362,7 +365,7 @@ export default function Home() {
       <section data-anim-section="why-choose" className="relative w-full bg-white pt-32 pb-40 px-6 md:px-12 overflow-hidden">
         {/* Background Plane & Clouds */}
         <div data-anim="parallax-bg" data-parallax-speed="0.6" className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-[0.12]">
-          <Image src="/images/plane.webp" alt="Plane Background" fill className="object-cover object-center" />
+          <Image src="/images/plane.webp" alt="" fill className="object-cover object-center" />
         </div>
 
         <div className="relative z-10 max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
@@ -472,77 +475,6 @@ export default function Home() {
             </div>
           </div>
 
-        </div>
-      </section>
-
-      {/* 3 Steps Process Section */}
-      <section data-anim-section="steps" className="relative w-full bg-[#5E1A1A] text-white py-24 md:py-32 px-6 md:px-12 overflow-hidden">
-        {/* Dark Red Overlay with subtle blend */}
-        <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#712223] to-[#4A1414] opacity-90 pointer-events-none"></div>
-
-        {/* Faded Background Pattern (Palm trees and Riad) */}
-        <div className="absolute inset-0 z-0 opacity-10 pointer-events-none mix-blend-overlay">
-          <Image src="/images/Detailed arches in a peaceful Moroccan riad.webp" alt="Moroccan pattern" fill className="object-cover" />
-        </div>
-
-
-
-        <div className="relative z-10 max-w-[1200px] mx-auto">
-          {/* Top text area */}
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 gap-8">
-            <div className="max-w-2xl">
-              <p className="text-white/60 text-[9px] md:text-[10px] font-bold tracking-[0.3em] uppercase mb-6">Three simple steps</p>
-              <h2 data-anim="heading-slide-left" className="font-playfair text-white text-[48px] md:text-[64px] leading-[1.05] tracking-tight">
-                From Application to <span className="italic">Morocco</span>
-              </h2>
-            </div>
-            <div className="max-w-sm text-left md:text-right text-white/90 font-medium leading-relaxed pb-4 text-[15px]">
-              Professional support from your first question to the next step in your journey.
-            </div>
-          </div>
-
-          {/* Timeline steps */}
-          <div className="relative mt-16 md:mt-24">
-            {/* Connecting Line (desktop only) */}
-            <div data-anim="draw-line" className="hidden md:block absolute top-[28px] left-[16%] right-[16%] h-[1px] bg-white/20"></div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-8 relative z-10 text-center">
-
-              {/* Step 1 */}
-              <div data-anim="scale-pop" data-anim-delay="0" className="flex flex-col items-center">
-                <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center mb-6 shadow-[0_10px_20px_rgba(0,0,0,0.2)]">
-                  <span className="text-[#A33132] font-playfair font-bold text-lg">01</span>
-                </div>
-                <h3 className="font-playfair text-[26px] font-medium mb-4">Choose Your Visa</h3>
-                <p className="text-white/70 text-[14px] leading-relaxed max-w-[280px]">
-                  Tell us about your travel plans and select the appropriate visa service.
-                </p>
-              </div>
-
-              {/* Step 2 */}
-              <div data-anim="scale-pop" data-anim-delay="0.25" className="flex flex-col items-center">
-                <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center mb-6 shadow-[0_10px_20px_rgba(0,0,0,0.2)]">
-                  <span className="text-[#A33132] font-playfair font-bold text-lg">02</span>
-                </div>
-                <h3 className="font-playfair text-[26px] font-medium mb-4">Submit Your Documents</h3>
-                <p className="text-white/70 text-[14px] leading-relaxed max-w-[280px]">
-                  Provide your required information and supporting documents.
-                </p>
-              </div>
-
-              {/* Step 3 */}
-              <div data-anim="scale-pop" data-anim-delay="0.5" className="flex flex-col items-center">
-                <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center mb-6 shadow-[0_10px_20px_rgba(0,0,0,0.2)]">
-                  <span className="text-[#A33132] font-playfair font-bold text-lg">03</span>
-                </div>
-                <h3 className="font-playfair text-[26px] font-medium mb-4">Get Your Visa Support</h3>
-                <p className="text-white/70 text-[14px] leading-relaxed max-w-[280px]">
-                  Our team reviews your application and guides you through the next steps.
-                </p>
-              </div>
-
-            </div>
-          </div>
         </div>
       </section>
 
@@ -741,6 +673,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
+      {SHOW_TESTIMONIALS && (
       <section data-anim-section="testimonials" className="relative w-full bg-[#FFFAEF] pt-24 pb-32 px-6 md:px-12 overflow-hidden">
         <div className="max-w-[1100px] mx-auto">
 
@@ -835,6 +768,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* FAQ Section */}
       <section data-anim-section="faq" className="relative w-full bg-white pt-32 pb-20 md:pb-28 px-6 md:px-12 overflow-hidden">
@@ -844,7 +778,7 @@ export default function Home() {
           <div className="w-full md:w-[45%] relative">
             {/* Background Flag */}
             <div data-anim="parallax-bg" data-parallax-speed="0.6" className="absolute -top-24 -left-[20%] md:-left-[50%] lg:-left-[30%] w-[800px] h-[700px] z-0 pointer-events-none opacity-[0.07]">
-              <Image src="/images/flag.webp" alt="Flag" fill className="object-contain object-left" />
+              <Image src="/images/flag.webp" alt="" fill className="object-contain object-left" />
             </div>
 
             <div className="relative z-10 pt-4">
@@ -867,7 +801,7 @@ export default function Home() {
         <footer data-anim-section="footer" className="relative w-full rounded-t-[4rem] md:rounded-t-[6rem] overflow-hidden text-white mt-0">
           {/* Background Image */}
           <div className="absolute inset-0 z-0">
-            <Image src="/images/footer-bg.webp" alt="Morocco from airplane" fill className="object-cover" />
+            <Image src="/images/footer-bg.webp" alt="" fill className="object-cover" />
             {/* Subtle dark gradient overlay to ensure text contrast at bottom */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent"></div>
           </div>
@@ -962,7 +896,7 @@ export default function Home() {
 
           {/* Bottom Bar */}
           <div data-anim="fade-only" className="border-t border-white/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/50 text-[13px]">Designed & Developed with ❤️ by <a href="https://thesocialnexus.co.uk/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">TSN</a> 
+            <p className="text-white/50 text-[13px]">Designed & Developed with ❤️ by <a href="https://thesocialnexus.co.uk/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">TSN</a>{" "}
               &copy; 2026 Morocco Visa Service. All rights reserved.
             </p>
             <div className="flex items-center gap-4">

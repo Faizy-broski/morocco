@@ -21,8 +21,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Morocco Visa Service",
-  description: "Your Journey to Morocco Starts Here",
+  title: "Morocco Visa Service | Morocco Visa Assistance for UK Travellers",
+  description:
+    "Professional Morocco visa assistance for UK travellers. Apply online in minutes, get your documents checked, and track your application. Standard from £120, urgent next working day.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -181,7 +181,7 @@ export default function VisaTypesPage() {
           </div>
           
           <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/40 text-[12px]">Designed & Developed with ❤️ by <a href="https://thesocialnexus.co.uk/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">TSN</a> 
+            <p className="text-white/40 text-[12px]">Designed & Developed with ❤️ by <a href="https://thesocialnexus.co.uk/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">TSN</a>{" "}
               &copy; {new Date().getFullYear()} Morocco Visa Service. All rights reserved.
             </p>
             <div className="flex items-center gap-6">

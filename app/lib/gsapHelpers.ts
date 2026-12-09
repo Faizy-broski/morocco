@@ -144,6 +144,9 @@ export function countUp(
           const current = hasDecimal ? counter.val.toFixed(1) : Math.round(counter.val).toLocaleString();
           el.textContent = `${prefix}${current}${suffix}`;
         },
+        onComplete: () => {
+          el.textContent = raw;
+        },
       });
     },
   });

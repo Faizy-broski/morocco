@@ -6,22 +6,22 @@ const faqs = [
   {
     question: "Do UK citizens need a visa for Morocco?",
     answer:
-      "Our team can guide you through this step clearly. Tell us about your trip and we'll share the current requirements for your application.",
+      "It depends on the nationality of your passport, not on where you live. A UK resident with a non-UK passport may need a visa even though a British passport holder may not. Choose your passport nationality and the purpose of your trip in the application form and we'll confirm what applies to you, or contact us before you apply.",
   },
   {
     question: "What documents are required?",
     answer:
-      "Typically you'll need a valid passport, passport-sized photographs, proof of accommodation and travel itinerary. We'll give you a tailored checklist once you get in touch.",
+      "A valid passport (the page with your photo and details), a recent passport-style photograph, and, if you hold one, your other valid visa or UK e-visa / immigration status document. The application form asks for each of these step by step.",
   },
   {
     question: "How long does the process take?",
     answer:
-      "Processing times vary by nationality and visa type, but most applications are completed within 7 to 15 business days once submitted.",
+      "Standard processing takes 3 to 5 working days and Urgent processing is the next working day. The time starts once your application is complete and payment has been received.",
   },
   {
     question: "How much does the visa cost?",
     answer:
-      "Costs depend on your nationality and the type of visa you need. Contact our team and we'll confirm the exact fee for your application.",
+      "Our service is £120 per applicant for Standard processing and £180 per applicant for Urgent processing. You'll see the total before you pay.",
   },
   {
     question: "Can you check my documents?",
@@ -31,7 +31,7 @@ const faqs = [
   {
     question: "How do I apply?",
     answer:
-      "Simply reach out to our team, share your travel details, and we'll walk you through each step of the application from start to finish.",
+      "Use the application form on this page. It takes five short steps: eligibility, travel conditions, personal details, further information and documents. Then pay securely online. You can add more than one traveller and finish later from the link we email you.",
   },
 ];
 
@@ -72,13 +72,11 @@ export default function FAQAccordion() {
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
             </button>
-            {isOpen && (
-              <div className="pb-8">
+            <div className="pb-8" hidden={!isOpen}>
                 <p className="text-gray-500 text-[15px] leading-relaxed font-medium pr-8">
                   {faq.answer}
                 </p>
-              </div>
-            )}
+            </div>
           </div>
         );
       })}

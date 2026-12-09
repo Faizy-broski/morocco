@@ -117,7 +117,7 @@ export default function FAQPage() {
                   </div>
                 </summary>
                 <div className="px-8 md:px-10 pb-10 text-gray-500 font-medium text-[15px] leading-relaxed max-w-[750px]">
-                  Typically, our initial review of your documents takes 24-48 hours. Once submitted to the official authorities, the processing time can vary between 7 to 15 business days depending on your nationality and the type of visa. We highly recommend starting the process at least 3-4 weeks before your intended travel date.
+                  Standard processing takes 3 to 5 working days and Urgent processing is the next working day, counted from when your application is complete and payment is received. We still recommend applying well before your travel date.
                 </div>
               </details>
 
@@ -199,7 +199,7 @@ export default function FAQPage() {
       {/* Footer */}
       <footer data-anim-section="footer" className="relative w-full rounded-t-[4rem] md:rounded-t-[6rem] overflow-hidden text-white mt-0">
         <div className="absolute inset-0 z-0">
-          <Image src="/images/footer-bg.webp" alt="Morocco from airplane" fill className="object-cover" />
+          <Image src="/images/footer-bg.webp" alt="" fill className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent"></div>
         </div>
 

@@ -39,7 +39,7 @@ export default function HowItWorksPage() {
       <div className="hidden lg:flex sticky top-0 h-screen w-full items-center justify-center overflow-hidden z-0">
         {/* Light subtle background */}
         <div className="absolute inset-0 opacity-40">
-          <Image src="/images/Sahara dunes.webp" alt="Background" fill className="object-cover grayscale mix-blend-multiply" />
+          <Image src="/images/Sahara dunes.webp" alt="" fill className="object-cover grayscale mix-blend-multiply" />
         </div>
         
         {/* Moroccan Arch Portal */}
@@ -152,7 +152,7 @@ export default function HowItWorksPage() {
       <footer data-anim-section="footer" className="relative w-full rounded-t-[4rem] md:rounded-t-[6rem] overflow-hidden text-white mt-0">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <Image src="/images/footer-bg.webp" alt="Morocco from airplane" fill className="object-cover" />
+          <Image src="/images/footer-bg.webp" alt="" fill className="object-cover" />
           {/* Subtle dark gradient overlay to ensure text contrast */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent"></div>
         </div>
@@ -246,7 +246,7 @@ export default function HowItWorksPage() {
 
           {/* Bottom Bar */}
           <div data-anim="fade-only" className="border-t border-white/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/50 text-[13px]">Designed & Developed with ❤️ by <a href="https://thesocialnexus.co.uk/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">TSN</a> 
+            <p className="text-white/50 text-[13px]">Designed & Developed with ❤️ by <a href="https://thesocialnexus.co.uk/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">TSN</a>{" "}
               &copy; 2026 Morocco Visa Service. All rights reserved.
             </p>
             <div className="flex items-center gap-4">

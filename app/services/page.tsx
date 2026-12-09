@@ -193,7 +193,7 @@ export default function ServicesPage() {
       {/* CTA & Footer */}
       <footer data-anim-section="footer" className="relative w-full rounded-t-[4rem] md:rounded-t-[6rem] overflow-hidden text-white mt-0">
         <div className="absolute inset-0 z-0">
-          <Image src="/images/footer-bg.webp" alt="Morocco from airplane" fill className="object-cover" />
+          <Image src="/images/footer-bg.webp" alt="" fill className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent"></div>
         </div>
 
