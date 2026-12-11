@@ -21,6 +21,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  verification: { google: "jELACwX72-3KccnYpR4PzPiCBg0zxQr3aiUR9GUYlx8" },
   title: "Morocco Visa Service | Morocco Visa Assistance for UK Travellers",
   description:
     "Professional Morocco visa assistance for UK travellers. Apply online in minutes, get your documents checked, and track your application. Standard from £120, urgent next working day.",
