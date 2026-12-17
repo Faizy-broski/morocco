@@ -107,3 +107,16 @@ model Traveller {
 
   @@unique([enquiryId, position])
 }
+
+/// Messages sent from the contact page.
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([handled, createdAt])
+}

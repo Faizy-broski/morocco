@@ -35,3 +35,17 @@ export async function sendReminder(id: string): Promise<{ ok: true } | { ok: fal
   revalidatePath("/admin");
   return { ok: true };
 }
+
+export async function setMessageHandled(id: string, handled: boolean) {
+  await verifySession();
+  await prisma.contactMessage.update({ where: { id }, data: { handled } });
+  revalidatePath("/admin/messages");
+  revalidatePath("/admin");
+}
+
+export async function deleteMessage(id: string) {
+  await verifySession();
+  await prisma.contactMessage.delete({ where: { id } });
+  revalidatePath("/admin/messages");
+  revalidatePath("/admin");
+}

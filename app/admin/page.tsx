@@ -42,7 +42,7 @@ export default async function AdminPage({
     ...(tab === "abandoned" ? { paymentStatus: "unpaid" as const, abandonedAt: { not: null } } : {}),
   };
 
-  const [enquiries, total, totalCount, newCount, contactedCount, closedCount, paidCount, abandonedCount] = await Promise.all([
+  const [enquiries, total, totalCount, newCount, contactedCount, closedCount, paidCount, abandonedCount, newMessages] = await Promise.all([
     prisma.enquiry.findMany({
       where,
       include: { travellerDetails: { select: { position: true, firstName: true, familyName: true, phone: true } } },
@@ -57,6 +57,7 @@ export default async function AdminPage({
     prisma.enquiry.count({ where: { status: "closed" } }),
     prisma.enquiry.count({ where: { paymentStatus: "paid" } }),
     prisma.enquiry.count({ where: { paymentStatus: "unpaid", abandonedAt: { not: null } } }),
+    prisma.contactMessage.count({ where: { handled: false } }),
   ]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -204,6 +205,10 @@ export default async function AdminPage({
               </span>
             </a>
           ))}
+          <a href="/admin/messages" className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50">
+            Messages
+            <span className={`ml-2 rounded-full px-2 py-0.5 text-xs ${newMessages > 0 ? "bg-red-100 text-red-700" : "bg-gray-100 text-gray-500"}`}>{newMessages}</span>
+          </a>
         </nav>
 
         <form className="bg-white rounded-[1.5rem] shadow-[0_20px_60px_rgb(0,0,0,0.04)] p-5 mb-6 flex flex-wrap gap-4 items-end">
