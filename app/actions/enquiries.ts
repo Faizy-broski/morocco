@@ -40,6 +40,7 @@ export async function setMessageHandled(id: string, handled: boolean) {
   await verifySession();
   await prisma.contactMessage.update({ where: { id }, data: { handled } });
   revalidatePath("/admin/messages");
+  revalidatePath("/admin/messages/[id]", "page");
   revalidatePath("/admin");
 }
 
@@ -47,5 +48,6 @@ export async function deleteMessage(id: string) {
   await verifySession();
   await prisma.contactMessage.delete({ where: { id } });
   revalidatePath("/admin/messages");
+  revalidatePath("/admin/messages/[id]", "page");
   revalidatePath("/admin");
 }

@@ -6,6 +6,7 @@ import StatusSelect from "./StatusSelect";
 import RefreshButton from "./RefreshButton";
 import DeleteButton from "./DeleteButton";
 import ReminderButton from "./ReminderButton";
+import DeleteMessageButton from "./DeleteMessageButton";
 
 const PAGE_SIZE = 20;
 
@@ -33,7 +34,8 @@ export default async function AdminPage({
   const status = params.status && params.status !== "all" ? params.status : undefined;
   const visaType = params.visaType && params.visaType !== "all" ? params.visaType : undefined;
   const page = Math.max(1, Number(params.page) || 1);
-  const tab = params.tab === "paid" || params.tab === "abandoned" ? params.tab : "all";
+  const tab = params.tab === "paid" || params.tab === "abandoned" || params.tab === "messages" ? params.tab : "all";
+  const isMessages = tab === "messages";
 
   const where = {
     ...(status ? { status: status as "new" | "contacted" | "closed" } : {}),
@@ -42,7 +44,7 @@ export default async function AdminPage({
     ...(tab === "abandoned" ? { paymentStatus: "unpaid" as const, abandonedAt: { not: null } } : {}),
   };
 
-  const [enquiries, total, totalCount, newCount, contactedCount, closedCount, paidCount, abandonedCount, newMessages] = await Promise.all([
+  const [enquiries, total, totalCount, newCount, contactedCount, closedCount, paidCount, abandonedCount, newMessages, messages] = await Promise.all([
     prisma.enquiry.findMany({
       where,
       include: { travellerDetails: { select: { position: true, firstName: true, familyName: true, phone: true } } },
@@ -58,6 +60,9 @@ export default async function AdminPage({
     prisma.enquiry.count({ where: { paymentStatus: "paid" } }),
     prisma.enquiry.count({ where: { paymentStatus: "unpaid", abandonedAt: { not: null } } }),
     prisma.contactMessage.count({ where: { handled: false } }),
+    isMessages
+      ? prisma.contactMessage.findMany({ orderBy: [{ handled: "asc" }, { createdAt: "desc" }], take: 200 })
+      : Promise.resolve([]),
   ]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -190,6 +195,7 @@ export default async function AdminPage({
               ["all", "All", totalCount],
               ["paid", "Paid", paidCount],
               ["abandoned", "Abandoned", abandonedCount],
+              ["messages", "Messages", newMessages],
             ] as const
           ).map(([key, label, count]) => (
             <a
@@ -200,17 +206,14 @@ export default async function AdminPage({
               }`}
             >
               {label}
-              <span className={`ml-2 rounded-full px-2 py-0.5 text-xs ${tab === key ? "bg-white/20" : key === "abandoned" && count > 0 ? "bg-red-100 text-red-700" : "bg-gray-100 text-gray-500"}`}>
+              <span className={`ml-2 rounded-full px-2 py-0.5 text-xs ${tab === key ? "bg-white/20" : (key === "abandoned" || key === "messages") && count > 0 ? "bg-red-100 text-red-700" : "bg-gray-100 text-gray-500"}`}>
                 {count}
               </span>
             </a>
           ))}
-          <a href="/admin/messages" className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50">
-            Messages
-            <span className={`ml-2 rounded-full px-2 py-0.5 text-xs ${newMessages > 0 ? "bg-red-100 text-red-700" : "bg-gray-100 text-gray-500"}`}>{newMessages}</span>
-          </a>
         </nav>
 
+        {!isMessages && (
         <form className="bg-white rounded-[1.5rem] shadow-[0_20px_60px_rgb(0,0,0,0.04)] p-5 mb-6 flex flex-wrap gap-4 items-end">
           <input type="hidden" name="tab" value={tab} />
           <div className="flex flex-col gap-1.5">
@@ -248,7 +251,53 @@ export default async function AdminPage({
             Apply Filters
           </button>
         </form>
+        )}
 
+        {isMessages ? (
+          <div className="bg-white rounded-[1.5rem] shadow-[0_20px_60px_rgb(0,0,0,0.04)] overflow-hidden">
+            <div className="hidden lg:grid grid-cols-[1.4fr_2fr_0.8fr_0.9fr_auto] gap-6 px-8 py-4 border-b border-gray-100 text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+              <span>From</span>
+              <span>Message</span>
+              <span>Status</span>
+              <span>Received</span>
+              <span className="w-9" />
+            </div>
+            <ul className="divide-y divide-gray-100">
+              {messages.map((m) => (
+                <li key={m.id} className="grid grid-cols-1 lg:grid-cols-[1.4fr_2fr_0.8fr_0.9fr_auto] gap-x-6 gap-y-3 px-6 lg:px-8 py-6 items-center hover:bg-[#FBFAF8] transition">
+                  <div className="min-w-0">
+                    <a href={`/admin/messages/${m.id}`} className="block font-semibold text-gray-900 hover:text-brand-red truncate">{m.name}</a>
+                    <a href={`mailto:${m.email}`} className="block text-sm text-gray-500 hover:text-brand-red truncate">{m.email}</a>
+                    {m.phone && <p className="text-sm text-gray-500">{m.phone}</p>}
+                  </div>
+                  <p className="text-sm text-gray-600 line-clamp-2 break-words">{m.message}</p>
+                  <div>
+                    <span className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${m.handled ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"}`}>
+                      {m.handled ? "Answered" : "To answer"}
+                    </span>
+                  </div>
+                  <div className="text-sm text-gray-500">
+                    <p>{new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" }).format(m.createdAt)}</p>
+                    <p className="text-gray-400">{new Intl.DateTimeFormat("en-GB", { timeStyle: "short" }).format(m.createdAt)} · Contact page</p>
+                    <a
+                      href={`/admin/messages/${m.id}`}
+                      className="mt-3 inline-flex items-center gap-2 rounded-full bg-brand-red px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition hover:bg-[#8A2728]"
+                    >
+                      View message
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </a>
+                  </div>
+                  <div className="lg:justify-self-end">
+                    <DeleteMessageButton id={m.id} name={m.name} />
+                  </div>
+                </li>
+              ))}
+              {messages.length === 0 && <li className="px-5 py-14 text-center text-gray-400">No messages yet. Anything sent from the contact page appears here.</li>}
+            </ul>
+          </div>
+        ) : (
         <div className="bg-white rounded-[1.5rem] shadow-[0_20px_60px_rgb(0,0,0,0.04)] overflow-hidden">
           {/* Column headers (desktop) */}
           <div className="hidden lg:grid grid-cols-[1.6fr_1.4fr_1fr_0.9fr_0.9fr_auto] gap-6 px-8 py-4 border-b border-gray-100 text-[10px] font-bold text-gray-500 uppercase tracking-widest">
@@ -368,8 +417,9 @@ export default async function AdminPage({
             )}
           </ul>
         </div>
+        )}
 
-        {total > 0 && (
+        {!isMessages && total > 0 && (
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
             <p className="text-sm text-gray-400">
               Showing <span className="font-medium text-gray-700">{rangeStart}–{rangeEnd}</span> of{" "}
