@@ -2,19 +2,22 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { GUIDE_CITIES, GUIDE_TOPICS } from "../lib/guides-nav";
 
 const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
   { href: "/how-it-works", label: "How It Works" },
-  { href: "/morocco-visa-uk", label: "Visa Guides" },
+  { href: "#guides", label: "Visa Guides" },
   { href: "/faq", label: "FAQs" },
   { href: "/track", label: "Track" },
 ];
 
 export default function MobileMenu({ active }: { active: string }) {
   const [open, setOpen] = useState(false);
+  const isGuidePage = active.startsWith("/morocco-");
+  const [guidesOpen, setGuidesOpen] = useState(isGuidePage);
 
   useEffect(() => {
     if (!open) return;
@@ -73,6 +76,58 @@ export default function MobileMenu({ active }: { active: string }) {
         <nav className="flex flex-col px-4 py-4 flex-1 overflow-y-auto">
           {links.map((link) => {
             const isActive = link.href === active;
+            if (link.href === "#guides") {
+              return (
+                <div key="guides">
+                  <button
+                    type="button"
+                    onClick={() => setGuidesOpen((o) => !o)}
+                    aria-expanded={guidesOpen}
+                    aria-controls="mobile-guides"
+                    className={`flex w-full items-center justify-between px-4 py-4 rounded-2xl font-medium text-[16px] text-left transition ${
+                      isGuidePage ? "text-brand-red font-bold" : "text-gray-700 hover:bg-gray-50"
+                    }`}
+                  >
+                    {link.label}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-200 ${guidesOpen ? "rotate-180" : ""}`} aria-hidden>
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </button>
+                  {guidesOpen && (
+                    <div id="mobile-guides" className="mx-2 mb-2 rounded-2xl bg-[#F9F9F7] p-3">
+                      <p className="px-3 pt-1 pb-2 text-[10.5px] font-bold uppercase tracking-[0.2em] text-gray-500">Visa guides</p>
+                      {GUIDE_TOPICS.map((t) => (
+                        <a
+                          key={t.href}
+                          href={t.href}
+                          onClick={() => setOpen(false)}
+                          className={`block rounded-xl px-3 py-2.5 text-[15px] transition ${
+                            t.href === active ? "bg-white text-brand-red font-bold" : "text-gray-800 font-medium hover:bg-white"
+                          }`}
+                        >
+                          {t.label}
+                        </a>
+                      ))}
+                      <p className="px-3 pt-4 pb-2 text-[10.5px] font-bold uppercase tracking-[0.2em] text-gray-500">By UK city</p>
+                      <div className="grid grid-cols-2 gap-0.5">
+                        {GUIDE_CITIES.map((c) => (
+                          <a
+                            key={c.href}
+                            href={c.href}
+                            onClick={() => setOpen(false)}
+                            className={`rounded-xl px-3 py-2.5 text-[15px] transition ${
+                              c.href === active ? "bg-white text-brand-red font-bold" : "text-gray-800 font-medium hover:bg-white"
+                            }`}
+                          >
+                            {c.label}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            }
             return (
               <a
                 key={link.href}

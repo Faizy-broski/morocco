@@ -238,8 +238,8 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
             <a href="/">
               <Image src="/images/footer-logo.webp" alt="Morocco Visa Service" width={200} height={60} priority />
             </a>
-            <div className="hidden lg:flex items-center bg-white/20 backdrop-blur-lg border border-white/30 rounded-full p-1.5 pl-8 shadow-sm">
-              <nav className="flex items-center space-x-6 font-bold text-[14.5px] text-white mr-6 whitespace-nowrap">
+            <div className="hidden lg:flex items-center bg-white/20 backdrop-blur-lg border border-white/30 rounded-full p-1.5 pl-5 xl:pl-8 shadow-sm">
+              <nav className="flex items-center space-x-4 xl:space-x-6 font-bold text-[13.5px] xl:text-[14.5px] text-white mr-3 xl:mr-6 whitespace-nowrap">
                 <a href="/" className="hover:text-[#E5B3B3] transition">Home</a>
                 <a href="/about" className="hover:text-[#E5B3B3] transition">About Us</a>
                 <a href="/services" className="hover:text-[#E5B3B3] transition">Services</a>

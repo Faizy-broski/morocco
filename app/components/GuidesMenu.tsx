@@ -48,7 +48,7 @@ export default function GuidesMenu({ hoverClass = "hover:text-brand-red" }: { ho
 
       {open && (
         <div className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4">
-          <div className="grid w-[600px] grid-cols-[200px_1fr] gap-6 rounded-3xl border border-gray-100 bg-white p-6 text-left text-gray-800 shadow-[0_30px_80px_rgba(0,0,0,0.18)]">
+          <div className="grid w-[600px] grid-cols-[200px_1fr] gap-6 rounded-3xl border border-gray-100 bg-white p-6 text-left text-gray-800 [text-shadow:none] shadow-[0_30px_80px_rgba(0,0,0,0.18)]">
             <div>
               <p className="mb-3 text-[10.5px] font-bold uppercase tracking-[0.2em] text-gray-500">Visa guides</p>
               <ul className="space-y-1">

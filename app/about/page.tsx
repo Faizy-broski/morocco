@@ -27,8 +27,8 @@ export default function AboutPage() {
           </a>
         </div>
         {/* Navigation Pill */}
-        <div data-anim="header-item" className="hidden lg:flex items-center bg-white/20 backdrop-blur-lg border border-white/30 rounded-full p-1.5 pl-8 shadow-sm">
-          <nav className="flex items-center space-x-6 font-bold text-[14.5px] text-gray-700 mr-6 whitespace-nowrap">
+        <div data-anim="header-item" className="hidden lg:flex items-center bg-white/20 backdrop-blur-lg border border-white/30 rounded-full p-1.5 pl-5 xl:pl-8 shadow-sm">
+          <nav className="flex items-center space-x-4 xl:space-x-6 font-bold text-[13.5px] xl:text-[14.5px] text-gray-700 mr-3 xl:mr-6 whitespace-nowrap">
             <a href="/" className="hover:text-brand-red transition">Home</a>
             <a href="/about" className="bg-white text-brand-red font-bold px-4 py-2 rounded-full shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100">About Us</a>
             <a href="/services" className="hover:text-brand-red transition">Services</a>
