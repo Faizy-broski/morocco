@@ -227,6 +227,7 @@ export default function ServicesPage() {
               <ul className="flex flex-col gap-4">
                 <li><a href="/" className="text-white/70 hover:text-white text-[14px] transition">Home</a></li>
                 <li><a href="/how-it-works" className="text-white/70 hover:text-white text-[14px] transition">How It Works</a></li>
+                <li><a href="/morocco-visa-uk" className="text-white/70 hover:text-white text-[14px] transition">Visa Guides</a></li>
                 <li><a href="/about" className="text-white/70 hover:text-white text-[14px] transition">About Us</a></li>
               </ul>
             </div>

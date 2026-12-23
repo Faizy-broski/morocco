@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/app/lib/site";
+import { GUIDES } from "@/app/lib/guides-data";
 
 // Public pages only. Admin, private application links and API routes are left out on purpose.
 const PAGES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" }[] = [
@@ -16,7 +17,12 @@ const PAGES: { path: string; priority: number; changeFrequency: "weekly" | "mont
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return PAGES.map((p) => ({
+  const guides = GUIDES.map((g) => ({
+    path: `/${g.slug}`,
+    priority: g.kind === "pillar" ? 0.9 : g.kind === "guide" ? 0.8 : 0.7,
+    changeFrequency: "monthly" as const,
+  }));
+  return [...PAGES, ...guides].map((p) => ({
     url: `${SITE_URL}${p.path}`,
     lastModified: now,
     changeFrequency: p.changeFrequency,

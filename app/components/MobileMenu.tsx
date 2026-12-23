@@ -8,6 +8,7 @@ const links = [
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
   { href: "/how-it-works", label: "How It Works" },
+  { href: "/morocco-visa-uk", label: "Visa Guides" },
   { href: "/faq", label: "FAQs" },
   { href: "/track", label: "Track" },
 ];
