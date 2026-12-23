@@ -1,4 +1,5 @@
 import Image from "next/image";
+import GuidesMenu from "@/app/components/GuidesMenu";
 import ScrollAnimations from "../components/ScrollAnimations";
 import FAQCategoryIndex from "../components/FAQCategoryIndex";
 import MobileMenu from "../components/MobileMenu";
@@ -58,6 +59,7 @@ export default function FAQPage() {
             <a href="/about" className="hover:text-brand-red transition">About Us</a>
             <a href="/services" className="hover:text-brand-red transition">Services</a>
             <a href="/how-it-works" className="hover:text-brand-red transition">How It Works</a>
+            <GuidesMenu hoverClass="hover:text-brand-red" />
             <a href="/faq" className="bg-white text-brand-red font-bold px-4 py-2 rounded-full shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100">FAQs</a>
             <a href="/track" className="hover:text-brand-red transition">Track</a>
           </nav>

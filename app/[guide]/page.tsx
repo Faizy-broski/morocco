@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GuidesMenu from "@/app/components/GuidesMenu";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -243,6 +244,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
                 <a href="/about" className="hover:text-[#E5B3B3] transition">About Us</a>
                 <a href="/services" className="hover:text-[#E5B3B3] transition">Services</a>
                 <a href="/how-it-works" className="hover:text-[#E5B3B3] transition">How It Works</a>
+                <GuidesMenu hoverClass="hover:text-[#E5B3B3]" />
                 <a href="/faq" className="hover:text-[#E5B3B3] transition">FAQs</a>
                 <a href="/track" className="hover:text-[#E5B3B3] transition">Track</a>
               </nav>

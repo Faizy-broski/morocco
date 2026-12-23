@@ -1,4 +1,5 @@
 import Image from "next/image";
+import GuidesMenu from "@/app/components/GuidesMenu";
 import ScrollAnimations from "./components/ScrollAnimations";
 import FAQAccordion from "./components/FAQAccordion";
 import DocumentsAccordion from "./components/DocumentsAccordion";
@@ -45,17 +46,18 @@ export default function Home() {
           </a>
         </div>
         {/* Navigation Pill */}
-        <div data-anim="header-item" className="hidden lg:flex items-center bg-white/20 backdrop-blur-lg border border-white/30 rounded-full p-1.5 pl-8 shadow-sm">
-          <nav className="flex items-center space-x-6 font-bold text-[14.5px] text-gray-700 mr-6 whitespace-nowrap">
+        <div data-anim="header-item" className="hidden lg:flex items-center bg-black/30 backdrop-blur-lg border border-white/25 rounded-full p-1.5 pl-8 shadow-sm">
+          <nav className="flex items-center space-x-6 font-bold text-[14.5px] text-white mr-6 [text-shadow:0_1px_8px_rgba(0,0,0,0.35)] whitespace-nowrap">
             <a href="/" className="bg-white text-brand-red font-bold px-4 py-2 rounded-full shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100">Home</a>
-            <a href="/about" className="hover:text-brand-red transition">About Us</a>
-            <a href="/services" className="hover:text-brand-red transition">Services</a>
-            <a href="/how-it-works" className="hover:text-brand-red transition">How It Works</a>
-            <a href="/faq" className="hover:text-brand-red transition">FAQs</a>
-            <a href="/track" className="hover:text-brand-red transition">Track</a>
+            <a href="/about" className="hover:text-[#FFD7A8] transition">About Us</a>
+            <a href="/services" className="hover:text-[#FFD7A8] transition">Services</a>
+            <a href="/how-it-works" className="hover:text-[#FFD7A8] transition">How It Works</a>
+            <GuidesMenu hoverClass="hover:text-[#FFD7A8]" />
+            <a href="/faq" className="hover:text-[#FFD7A8] transition">FAQs</a>
+            <a href="/track" className="hover:text-[#FFD7A8] transition">Track</a>
           </nav>
           <div className="flex items-center gap-2">
-            <a href="/contact" className="text-gray-900 font-bold text-[14.5px] px-2 hover:text-brand-red transition">
+            <a href="/contact" className="text-white font-bold text-[14.5px] px-2 hover:text-[#FFD7A8] transition">
               Contact Us
             </a>
             <a href="/apply" className="bg-white text-brand-red px-5 py-2.5 rounded-full font-bold text-[13px] hover:bg-gray-50 transition shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100 flex items-center gap-2 inline-flex">

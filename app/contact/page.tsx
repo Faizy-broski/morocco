@@ -1,4 +1,5 @@
 import Image from "next/image";
+import GuidesMenu from "@/app/components/GuidesMenu";
 import ScrollAnimations from "../components/ScrollAnimations";
 import ContactForm from "../components/ContactForm";
 import MobileMenu from "../components/MobileMenu";
@@ -34,6 +35,7 @@ export default function ContactPage() {
                 <a href="/about" className="hover:text-[#E5B3B3] transition">About Us</a>
                 <a href="/services" className="hover:text-[#E5B3B3] transition">Services</a>
                 <a href="/how-it-works" className="hover:text-[#E5B3B3] transition">How It Works</a>
+                <GuidesMenu hoverClass="hover:text-[#E5B3B3]" />
                 <a href="/faq" className="hover:text-[#E5B3B3] transition">FAQs</a>
                 <a href="/track" className="hover:text-[#E5B3B3] transition">Track</a>
               </nav>
