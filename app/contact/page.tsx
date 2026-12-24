@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import GuidesMenu from "@/app/components/GuidesMenu";
 import ScrollAnimations from "../components/ScrollAnimations";
 import ContactForm from "../components/ContactForm";
 import MobileMenu from "../components/MobileMenu";
 
+export const metadata: Metadata = {
+  title: { absolute: "Contact Us | Morocco Visa Service UK" },
+  description:
+    "Contact Morocco Visa Service by phone on +44 20 3633 9033, by WhatsApp or by email at services@moroccovisaservice.com. Send us a message and we aim to reply within 24 hours.",
+  alternates: { canonical: "/contact" },
+};
 
 const CONTACT_CARDS = [
   { label: "WhatsApp", value: "Chat with us", href: "https://wa.me/447568487777", icon: "M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z" },

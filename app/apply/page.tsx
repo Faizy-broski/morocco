@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import GuidesMenu from "@/app/components/GuidesMenu";
 import ScrollAnimations from "../components/ScrollAnimations";
 import ApplicationForm from "../components/ApplicationForm";
 import MobileMenu from "../components/MobileMenu";
 
+export const metadata: Metadata = {
+  title: { absolute: "Apply for a Morocco Visa Online | Morocco Visa Service" },
+  description:
+    "Start your Morocco visa application online. Add every traveller, upload documents securely and choose standard (£120) or urgent (£180) processing.",
+  alternates: { canonical: "/apply" },
+};
 
 export default function ApplyPage() {
   return (

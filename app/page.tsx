@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import GuidesMenu from "@/app/components/GuidesMenu";
 import ScrollAnimations from "./components/ScrollAnimations";
@@ -6,6 +7,13 @@ import DocumentsAccordion from "./components/DocumentsAccordion";
 import PricingSection from "./components/PricingSection";
 import BookingEnquiryForm from "./components/BookingEnquiryForm";
 import MobileMenu from "./components/MobileMenu";
+
+export const metadata: Metadata = {
+  title: { absolute: "Morocco Visa Service | Morocco Visa Assistance for UK Travellers" },
+  description:
+    "Professional Morocco visa assistance for UK travellers. Apply online in minutes and get every document checked by a specialist. Standard £120 or urgent next working day £180.",
+  alternates: { canonical: "/" },
+};
 
 // Turn on once real, unique client reviews have been added below.
 const SHOW_TESTIMONIALS = false;

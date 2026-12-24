@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import GuidesMenu from "@/app/components/GuidesMenu";
 import ScrollAnimations from "../components/ScrollAnimations";
 import MobileMenu from "../components/MobileMenu";
 import PricingSection from "../components/PricingSection";
+
+export const metadata: Metadata = {
+  title: { absolute: "Morocco Visa Services & Fees | Standard £120, Urgent £180" },
+  description:
+    "Our Morocco visa services for UK travellers: document checks, application filing and updates by email. Standard 3–5 working days (£120) or urgent next working day (£180).",
+  alternates: { canonical: "/services" },
+};
 
 export default function ServicesPage() {
   return (

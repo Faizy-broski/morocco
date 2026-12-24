@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import GuidesMenu from "@/app/components/GuidesMenu";
 import ScrollAnimations from "../components/ScrollAnimations";
 import MobileMenu from "../components/MobileMenu";
+
+export const metadata: Metadata = {
+  title: { absolute: "Morocco Visa Types | Tourist, Business & eVisa Options" },
+  description:
+    "Compare Morocco visa types for UK travellers, including tourist, business and eVisa options, and find out which one suits your trip.",
+  alternates: { canonical: "/visa-types" },
+};
 
 export default function VisaTypesPage() {
   const visas = [

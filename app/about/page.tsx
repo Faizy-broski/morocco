@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import GuidesMenu from "@/app/components/GuidesMenu";
 import ScrollAnimations from "../components/ScrollAnimations";
 import MobileMenu from "../components/MobileMenu";
+
+export const metadata: Metadata = {
+  title: { absolute: "About Us | Morocco Visa Service UK" },
+  description:
+    "Meet the team behind Morocco Visa Service. We help UK residents apply for Morocco visas with clear guidance, careful document checks and responsive support.",
+  alternates: { canonical: "/about" },
+};
 
 export default function AboutPage() {
   return (

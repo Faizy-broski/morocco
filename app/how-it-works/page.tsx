@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import GuidesMenu from "@/app/components/GuidesMenu";
 import ScrollAnimations from "../components/ScrollAnimations";
 import MobileMenu from "../components/MobileMenu";
+
+export const metadata: Metadata = {
+  title: { absolute: "How It Works | Apply for a Morocco Visa Online from the UK" },
+  description:
+    "See how our Morocco visa service works, step by step: fill in the online form, upload your documents, pay securely, and we check and submit your application.",
+  alternates: { canonical: "/how-it-works" },
+};
 
 export default function HowItWorksPage() {
   return (

@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import GuidesMenu from "@/app/components/GuidesMenu";
 import ScrollAnimations from "../components/ScrollAnimations";
 import FAQCategoryIndex from "../components/FAQCategoryIndex";
 import MobileMenu from "../components/MobileMenu";
+
+export const metadata: Metadata = {
+  title: { absolute: "Morocco Visa FAQs | Requirements, Fees & Processing Times" },
+  description:
+    "Answers to common questions about Morocco visas for UK residents: who needs one, required documents, processing times, fees and how our service works.",
+  alternates: { canonical: "/faq" },
+};
 
 export default function FAQPage() {
   return (
